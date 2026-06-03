@@ -1,0 +1,23 @@
+# environment.yml
+# StateVector dev environment
+# Create with:  conda env create -f environment.yml
+# Activate with: conda activate statevector
+
+name: statevector
+
+channels:
+  - conda-forge          # better-maintained, more up-to-date than the default channel
+
+dependencies:
+  - python=3.12          # recent + rock-solid ecosystem support (esp. on Raspberry Pi)
+  - numpy                # the only thing you need TODAY (statevector math)
+
+  # --- you'll uncomment these as the project grows; ignore for now ---
+  # - flask              # web server on the Pi (when you build the web UI)
+  # - matplotlib         # plotting histograms (optional convenience)
+  # - pytest             # for writing tests of your simulator
+  # - pyserial           # later: talking to the RP2040 over UART
+
+  # Qiskit is intentionally NOT here. You install it separately only on the
+  # machine where you WRITE circuits, to export OpenQASM. Your simulator
+  # never imports it — that's the from-scratch line.
