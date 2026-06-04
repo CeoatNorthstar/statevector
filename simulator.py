@@ -23,6 +23,12 @@ X = np.array([[0, 1],
               [1, 0]], dtype=complex)
 
 
+Z = np.array([[1, 0], 
+              [0, -1]], dtype=complex)
+
+
+Y = np.array([[0, -1j], 
+              [1j, 0]], dtype=complex)
 
 """"
 
@@ -126,14 +132,29 @@ if __name__ == "__main__":
     state = init_state(n)
 
     state = apply_single(state, H, target=0, num_qubits=n)
-    state = apply_cnot(state, control=0, target=1, num_qubits=n)
 
-
-    print("Statevector (amplitudes):")
+    print("Statevector (amplitudes) After applying H:")
     for i, amp in enumerate(state):
         label = format(i, '0{}b'.format(n))
 
-        print(" |{}> {:+.3f}{:+.3f}".format(label, amp.real, amp.imag))
+        print(" |{}> {:+.3f}{:-.3f}".format(label, amp.real, amp.imag))
+
+    state = apply_single(state, Z, target=0, num_qubits=n)
+    # after applying Z
+    print("Statevector (amplitudes) After applying Z:")
+    for i, amp in enumerate(state):
+        label = format(i, '0{}b'.format(n))
+
+        print(" |{}> {:+.3f}{:-.3f}".format(label, amp.real, amp.imag))
+
+    state = apply_cnot(state, control=0, target=1, num_qubits=n)
+
+
+    print("Statevector (amplitudes) After applying CNOT:")
+    for i, amp in enumerate(state):
+        label = format(i, '0{}b'.format(n))
+
+        print(" |{}> {:+.3f}{:-.3f}".format(label, amp.real, amp.imag))
 
 
     print("\nMeasurement counts (1024 shots):")
